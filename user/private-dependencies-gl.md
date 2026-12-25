@@ -124,7 +124,7 @@ you use a GitLab API token.
 
 Under the GitLab account settings for the user you want to use, navigate to
 
-and then generate a "Personal access tokens".
+and then generate a "Personal access token".
 
 Make sure the token has the "repo" scope.
 
