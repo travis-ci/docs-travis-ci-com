@@ -245,7 +245,7 @@ Assumptions:
 
 This approach works just like the [password](#password) approach outlined above, except instead of the username/password pair, you use a GitHub API token.
 
-Under the GitHub account settings for the user you want to use, navigate to [Settings > Developer settings](https://github.com/settings/developers), and then generate a "Personal access tokens". Make sure the token has the "repo" scope.
+Under the GitHub account settings for the user you want to use, navigate to [Settings > Developer settings](https://github.com/settings/developers), and then generate a "Personal access token". Make sure the token has the "repo" scope.
 
 Your `~/.netrc` should look like this:
 

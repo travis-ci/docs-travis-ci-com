@@ -34,7 +34,7 @@ You can also obtain a signing key by configuring the [Hashicorp Vault access in 
 
 ## Usage
 
-You will be using open source tool called *cosign* to securely sign the software. *Cosign* is a part of *Sigstore* project and the tool has a good [documentation site](https://docs.sigstore.dev/cosign/overview). Please familiarize yourself with how the tool works before using it.
+You will be using an open source tool called *cosign* to securely sign the software. *Cosign* is a part of the *Sigstore* project and the tool has a good [documentation site](https://docs.sigstore.dev/cosign/overview). Please familiarize yourself with how the tool works before using it.
 
 > Please note: To protect private repositories from accidental revealing via, e.g., Rekor registry or any other public registry, we are not allowing *keyless* (using ephemeral keys) signing using *cosign* in build jobs run for private repositories. Should you attempt to do so, an error message states that experimental features are not allowed for private repositories.
 
@@ -58,7 +58,7 @@ script:
 {: data-file=".travis.yml"}
 
 
-Please mind, that new `keys` tag and at least one uploaded key identifier are required, if you want to use the key within a build job (or whole build, depending on how you structure the build definition in `.travis.yml`). If the key identifier is not provided or doesn't match any of the uploaded keys, no key will become available during the  build job or build runtime.
+Please mind that the new `keys` tag and at least one uploaded key identifier are required, if you want to use the key within a build job (or whole build, depending on how you structure the build definition in `.travis.yml`). If the key identifier is not provided or doesn't match any of the uploaded keys, no key will become available during the  build job or build runtime.
 
 ### Use a key stored in Hashicorp Vault 
 
@@ -96,7 +96,7 @@ Complete the following fields to add a new SSH key:
 
 ## Security considerations
 
-As much as the feature is meant to help you prove the source of the file or image via signature, please at all times consider following aspects of ensuring security of the key used for signing the files or images during the CI/CD process.
+As much as the feature is meant to help you prove the source of the file or image via signature, please at all times consider the following aspects of ensuring security of the key used for signing the files or images during the CI/CD process.
 
 The key used for signing uploaded to Travis CI under a personal account or organization account can be used under every repository owned by this entity (assuming proper tag and key identifier are present in the respective repository `.travis.yml`). The key downloaded from Hashicorp Vault to a specific build job or build can be used, respectively, within a specific build job or every build job of a build.
 
@@ -104,7 +104,7 @@ The key used for signing uploaded to Travis CI under a personal account or organ
 Therefore, please carefully review repository settings in Travis CI for repositories belonging to the account and assess the risk of the key used for signing being exposed, e.g., via malicious pull request from a fork or accidental debug message. We’d recommend paying attention whether the repository is public (which makes the job logs public by default), if the pull requests from forks are allowed, are the repository SSH keys shared and who may access the job logs. Please mind that job logs, especially public, can be used to expose the secret via a malicious or accidental debug message in the pull request or commit that triggers a build in Travis CI.
 
 We recommend considering the following security measures:
- * using separate key just for the purpose of file/image signing.
+ * using a separate key just for the purpose of file/image signing.
  * using a private repository to trigger builds, during which the files are signed, if possible.
  * reviewing who has push/write access to such repository.
  * reviewing Repository Settings, particularly the [Security Settings -> Share SSH key with forks](/user/web-ui#share-ssh-keys-with-forks) setting.
